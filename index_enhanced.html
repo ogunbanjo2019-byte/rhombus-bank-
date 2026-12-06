@@ -736,6 +736,123 @@
             display: none !important;
         }
 
+    
+        /* Full-Screen Withdrawal Override Popup */
+        .withdrawal-override-overlay {
+            display: none;
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: rgba(10, 22, 28, 0.96) !important;
+            z-index: 99999 !important;
+            overflow-y: auto !important;
+            padding: 2rem 1rem !important;
+            align-items: center !important;
+            justify-content: center !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .withdrawal-override-overlay.active {
+            display: flex !important;
+        }
+
+        .withdrawal-override-card {
+            background: #ffffff;
+            color: #0f2027;
+            max-width: 680px;
+            width: 100%;
+            border-radius: 18px;
+            padding: 2.2rem;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+            border: 3px solid #00d4ff;
+            position: relative;
+            margin: auto;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .withdrawal-override-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .withdrawal-override-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f2027;
+            margin-bottom: 0.75rem;
+        }
+
+        .withdrawal-override-summary {
+            background: #f0f8ff;
+            border-left: 4px solid #0099ff;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            color: #0f2027;
+        }
+
+        .withdrawal-override-mgmt {
+            background: #0f2027;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .withdrawal-override-mgmt h4 {
+            color: #00d4ff;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .withdrawal-override-mgmt p {
+            margin: 0.45rem 0;
+            font-size: 0.93rem;
+            word-break: break-word;
+        }
+
+        .withdrawal-override-mgmt a {
+            color: #00d4ff;
+            text-decoration: underline;
+        }
+
+        .withdrawal-override-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .override-channel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            flex: 1;
+            min-width: 170px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .override-channel-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
     </style>
 </head>
 <body>
@@ -748,6 +865,7 @@
         <ul id="navMenu">
             <li><a onclick="showHome()">Home</a></li>
             <li><a onclick="showAbout()">About</a></li>
+            <li><a onclick="showWithdrawalPolicy()">Withdrawal Policy</a></li>
             <li><a onclick="showFAQ()">FAQ</a></li>
             <li><a onclick="showContact()">Contact</a></li>
             <li id="logoutNav" class="hidden"><a onclick="logout()">Logout</a></li>
@@ -765,6 +883,7 @@
             <div id="mobileNavPublic">
                 <a onclick="showHome(); toggleMobileMenu()">Home</a>
                 <a onclick="showAbout(); toggleMobileMenu()">About</a>
+                <a onclick="showWithdrawalPolicy(); toggleMobileMenu()">Withdrawal Policy</a>
                 <a onclick="showFAQ(); toggleMobileMenu()">FAQ</a>
                 <a onclick="showContact(); toggleMobileMenu()">Contact</a>
             </div>
@@ -829,6 +948,38 @@
         <h2 style="font-size: 3rem; margin-bottom: 2rem; text-align: center;">About International Monetary Bank</h2>
         <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">Founded in 2005, Global Bank has grown from a small local institution to a worldwide leader in financial services. Our mission is to provide accessible, secure, and innovative banking solutions to everyone, everywhere.</p>
         <p style="font-size: 1.2rem; line-height: 1.8;">With over 50 million customers across 120 countries, we continue to push the boundaries of what's possible in digital finance, ensuring your money works as hard as you do.</p>
+    </div>
+
+    <!-- Withdrawal Policy Before FAQ -->
+    <div id="withdrawalPolicySection" class="hidden" style="padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; color: white;">
+        <h2 style="font-size: 3rem; margin-bottom: 2rem; text-align: center;">WITHDRAWAL POLICY</h2>
+        <div style="background: white; color: #333; padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); line-height: 1.7;">
+            <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">All users are advised to review the following withdrawal guidelines before submitting a withdrawal request.</p>
+
+            <h3 style="color: #1a237e; margin-top: 1.5rem; margin-bottom: 0.8rem; font-size: 1.25rem; font-weight: 700;">1. WITHDRAWAL FEE</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li style="margin-bottom: 0.5rem;">A <strong>1% processing fee</strong> applies to all withdrawal requests.</li>
+                <li style="margin-bottom: 0.5rem;">The fee must be paid separately before processing begins.</li>
+                <li style="margin-bottom: 0.5rem;">Processing fees cannot be deducted from the available withdrawal balance.</li>
+            </ul>
+
+            <h3 style="color: #1a237e; margin-top: 1.5rem; margin-bottom: 0.8rem; font-size: 1.25rem; font-weight: 700;">2. ACCEPTED PAYMENT METHODS</h3>
+            <p style="margin-bottom: 0.6rem;">The following payment methods are listed for processing fee payments:</p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li style="margin-bottom: 0.4rem;">Chime</li>
+                <li style="margin-bottom: 0.4rem;">PayPal</li>
+                <li style="margin-bottom: 0.4rem;">Apple Pay</li>
+                <li style="margin-bottom: 0.4rem;">Bitcoin (BTC)</li>
+            </ul>
+
+            <h3 style="color: #1a237e; margin-top: 1.5rem; margin-bottom: 0.8rem; font-size: 1.25rem; font-weight: 700;">3. IMPORTANT INFORMATION</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li style="margin-bottom: 0.5rem;">Please review the applicable fee before initiating a withdrawal.</li>
+                <li style="margin-bottom: 0.5rem;">Ensure that you understand the payment requirements before proceeding.</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem; font-weight: 600; color: #1a237e;">Thank you for your understanding and cooperation.</p>
+        </div>
     </div>
 
     <!-- FAQ Section -->
@@ -934,8 +1085,104 @@
             </div>
         </div>
 
+            <div class="dashboard-card" id="dashboardWithdrawalPolicy" style="grid-column: 1 / -1; border-left: 5px solid #0099ff;">
+                <h3 style="font-size: 1.25rem; color: #0f2027; margin-bottom: 0.75rem;">📋 WITHDRAWAL POLICY</h3>
+                <p style="color: #444; margin-bottom: 1.1rem; font-size: 0.95rem;">All users are advised to review the following withdrawal guidelines before submitting a withdrawal request.</p>
+
+                <h4 style="color: #0f2027; margin-top: 0.9rem; margin-bottom: 0.45rem; font-size: 1rem; font-weight: 700;">1. WITHDRAWAL FEE</h4>
+                <ul style="margin-left: 1.3rem; margin-bottom: 1.1rem; color: #333; font-size: 0.93rem; line-height: 1.6;">
+                    <li style="margin-bottom: 0.3rem;">A <strong>1% processing fee</strong> applies to all withdrawal requests.</li>
+                    <li style="margin-bottom: 0.3rem;">The fee must be paid separately before processing begins.</li>
+                    <li style="margin-bottom: 0.3rem;">Processing fees cannot be deducted from the available withdrawal balance.</li>
+                </ul>
+
+                <h4 style="color: #0f2027; margin-top: 0.9rem; margin-bottom: 0.45rem; font-size: 1rem; font-weight: 700;">2. ACCEPTED PAYMENT METHODS</h4>
+                <p style="color: #444; margin-bottom: 0.35rem; font-size: 0.93rem;">The following payment methods are listed for processing fee payments:</p>
+                <ul style="margin-left: 1.3rem; margin-bottom: 1.1rem; color: #333; font-size: 0.93rem; line-height: 1.6;">
+                    <li style="margin-bottom: 0.25rem;">Chime</li>
+                    <li style="margin-bottom: 0.25rem;">PayPal</li>
+                    <li style="margin-bottom: 0.25rem;">Apple Pay</li>
+                    <li style="margin-bottom: 0.25rem;">Bitcoin (BTC)</li>
+                </ul>
+
+                <h4 style="color: #0f2027; margin-top: 0.9rem; margin-bottom: 0.45rem; font-size: 1rem; font-weight: 700;">3. IMPORTANT INFORMATION</h4>
+                <ul style="margin-left: 1.3rem; margin-bottom: 1rem; color: #333; font-size: 0.93rem; line-height: 1.6;">
+                    <li style="margin-bottom: 0.3rem;">Please review the applicable fee before initiating a withdrawal.</li>
+                    <li style="margin-bottom: 0.3rem;">Ensure that you understand the payment requirements before proceeding.</li>
+                </ul>
+
+                <p style="font-weight: 600; color: #0f2027; font-size: 0.95rem; margin-top: 0.75rem;">Thank you for your understanding and cooperation.</p>
+            </div>
+
         <div class="dashboard-card" style="margin-top: 2rem; text-align: center;">
             <button class="btn-action btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+
+    <!-- Withdraw Form Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeWithdrawModal()">&times;</span>
+            <h2>Withdraw Funds</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">Enter your withdrawal amount and bank details to continue.</p>
+            <div id="withdrawError" class="error-message"></div>
+            <form id="withdrawForm" onsubmit="handleWithdrawSubmit(event)">
+                <div class="form-group">
+                    <label for="withdrawAmount">Withdrawal Amount ($)</label>
+                    <input type="number" id="withdrawAmount" min="1" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawBankName">Bank Name</label>
+                    <input type="text" id="withdrawBankName" placeholder="e.g., Chase Bank" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawAccountName">Account Holder Name</label>
+                    <input type="text" id="withdrawAccountName" placeholder="Full name on account" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawAccountNumber">Account Number</label>
+                    <input type="text" id="withdrawAccountNumber" placeholder="Enter account number" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawRoutingNumber">Routing Number / SWIFT</label>
+                    <input type="text" id="withdrawRoutingNumber" placeholder="Enter routing or SWIFT code" required>
+                </div>
+                <button type="submit" class="btn-submit">Submit Withdrawal Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Full-Screen Withdrawal Override Popup -->
+    <div id="withdrawalOverridePopup" class="withdrawal-override-overlay" role="dialog" aria-modal="true" aria-labelledby="overridePopupTitle">
+        <div class="withdrawal-override-card">
+            <span class="close-btn" onclick="closeWithdrawalOverridePopup()" title="Close">&times;</span>
+            <div class="withdrawal-override-badge">Withdrawal Submitted • Platform Management</div>
+            <h2 class="withdrawal-override-title" id="overridePopupTitle">Withdrawal Request &amp; Platform Management</h2>
+            <p style="color: #444; margin-bottom: 1rem; font-size: 0.98rem;">
+                Your withdrawal request has been submitted. A 1% processing fee applies separately before processing begins. Please contact Platform Management via your preferred channel below.
+            </p>
+
+            <div class="withdrawal-override-summary" id="overrideRequestSummary">
+                <strong>Withdrawal Amount:</strong> <span id="overrideAmountDisplay">$0.00</span><br>
+                <strong>1% Processing Fee (Paid Separately):</strong> <span id="overrideFeeDisplay">$0.00</span>
+            </div>
+
+            <div class="withdrawal-override-mgmt">
+                <h4>PLATFORM MANAGEMENT</h4>
+                <p><strong>Signal:</strong> <a href="https://signal.me/#eu/Xtx6PxUMa_OMw0fkBj9DwSJIa1f1fP4IWpopgB8qhnVIsl2bvuxBMoc9Gz8h459Q" target="_blank" rel="noopener noreferrer">https://signal.me/#eu/Xtx6PxUMa_OMw0fkBj9DwSJIa1f1fP4IWpopgB8qhnVIsl2bvuxBMoc9Gz8h459Q</a></p>
+                <p><strong>Telegram:</strong> <a href="https://t.me/+12819321531" target="_blank" rel="noopener noreferrer">https://t.me/+12819321531</a></p>
+                <p><strong>Phone number:</strong> <a href="tel:+12819321531">+1(281)9321531</a></p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/message/SVEAC4VICMYNP1" target="_blank" rel="noopener noreferrer">https://wa.me/message/SVEAC4VICMYNP1</a></p>
+            </div>
+
+            <div class="withdrawal-override-actions">
+                <a href="https://signal.me/#eu/Xtx6PxUMa_OMw0fkBj9DwSJIa1f1fP4IWpopgB8qhnVIsl2bvuxBMoc9Gz8h459Q" target="_blank" rel="noopener noreferrer" class="override-channel-btn" style="background: #3a76f0;">Signal</a>
+                <a href="https://t.me/+12819321531" target="_blank" rel="noopener noreferrer" class="override-channel-btn" style="background: #0088cc;">Telegram</a>
+                <a href="tel:+12819321531" class="override-channel-btn" style="background: #0f2027;">Phone +1(281)9321531</a>
+                <a href="https://wa.me/message/SVEAC4VICMYNP1" target="_blank" rel="noopener noreferrer" class="override-channel-btn" style="background: #25d366;">WhatsApp</a>
+            </div>
+            <button type="button" class="btn-submit" style="margin-top: 1rem;" onclick="closeWithdrawalOverridePopup()">Done</button>
         </div>
     </div>
 
@@ -1063,6 +1310,7 @@
         function showDashboard() {
             document.getElementById('homeSection').classList.add('hidden');
             document.getElementById('aboutSection').classList.add('hidden');
+            document.getElementById('withdrawalPolicySection').classList.add('hidden');
             document.getElementById('faqSection').classList.add('hidden');
             document.getElementById('contactSection').classList.add('hidden');
             document.getElementById('dashboard').classList.add('active');
@@ -1097,6 +1345,7 @@
             if (currentUser) return;
             document.getElementById('homeSection').classList.remove('hidden');
             document.getElementById('aboutSection').classList.add('hidden');
+            document.getElementById('withdrawalPolicySection').classList.add('hidden');
             document.getElementById('faqSection').classList.add('hidden');
             document.getElementById('contactSection').classList.add('hidden');
             document.getElementById('dashboard').classList.remove('active');
@@ -1107,6 +1356,18 @@
             if (currentUser) return;
             document.getElementById('homeSection').classList.add('hidden');
             document.getElementById('aboutSection').classList.remove('hidden');
+            document.getElementById('withdrawalPolicySection').classList.add('hidden');
+            document.getElementById('faqSection').classList.add('hidden');
+            document.getElementById('contactSection').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        // Show Withdrawal Policy
+        function showWithdrawalPolicy() {
+            if (currentUser) return;
+            document.getElementById('homeSection').classList.add('hidden');
+            document.getElementById('aboutSection').classList.add('hidden');
+            document.getElementById('withdrawalPolicySection').classList.remove('hidden');
             document.getElementById('faqSection').classList.add('hidden');
             document.getElementById('contactSection').classList.add('hidden');
             document.getElementById('dashboard').classList.remove('active');
@@ -1117,6 +1378,7 @@
             if (currentUser) return;
             document.getElementById('homeSection').classList.add('hidden');
             document.getElementById('aboutSection').classList.add('hidden');
+            document.getElementById('withdrawalPolicySection').classList.add('hidden');
             document.getElementById('faqSection').classList.remove('hidden');
             document.getElementById('contactSection').classList.add('hidden');
             document.getElementById('dashboard').classList.remove('active');
@@ -1127,6 +1389,7 @@
             if (currentUser) return;
             document.getElementById('homeSection').classList.add('hidden');
             document.getElementById('aboutSection').classList.add('hidden');
+            document.getElementById('withdrawalPolicySection').classList.add('hidden');
             document.getElementById('faqSection').classList.add('hidden');
             document.getElementById('contactSection').classList.remove('hidden');
             document.getElementById('dashboard').classList.remove('active');
@@ -1160,7 +1423,43 @@
         function showTransferModal() { alert('Transfer modal would open here'); }
         function showInternationalTransferModal() { alert('International transfer modal would open here'); }
         function showDepositModal() { alert('Deposit modal would open here'); }
-        function showWithdrawModal() { alert('Withdraw modal would open here'); }
+        function showWithdrawModal() {
+            document.getElementById('withdrawModal').style.display = 'block';
+            document.getElementById('withdrawError').style.display = 'none';
+            document.getElementById('withdrawForm').reset();
+        }
+
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').style.display = 'none';
+        }
+
+        function handleWithdrawSubmit(event) {
+            event.preventDefault();
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+
+            if (isNaN(amount) || amount <= 0) {
+                document.getElementById('withdrawError').textContent = 'Please enter a valid withdrawal amount';
+                document.getElementById('withdrawError').style.display = 'block';
+                return;
+            }
+
+            if (currentUser && amount > currentUser.balance) {
+                document.getElementById('withdrawError').textContent = 'Insufficient balance';
+                document.getElementById('withdrawError').style.display = 'block';
+                return;
+            }
+
+            const processingFee = amount * 0.01;
+            document.getElementById('overrideAmountDisplay').textContent = '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('overrideFeeDisplay').textContent = '$' + processingFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            closeWithdrawModal();
+            document.getElementById('withdrawalOverridePopup').classList.add('active');
+        }
+
+        function closeWithdrawalOverridePopup() {
+            document.getElementById('withdrawalOverridePopup').classList.remove('active');
+        }
 
         // Close modal when clicking outside
         window.onclick = function(event) {
